@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ClipBridge.Tests</AssemblyName>
+    <RootNamespace>ClipBridge.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\windows\ClipBridge.Core\ClipBridge.Core.csproj" />
+    <ProjectReference Include="..\..\windows\ClipBridge.Pairing.Core\ClipBridge.Pairing.Core.csproj" />
+  </ItemGroup>
+</Project>
