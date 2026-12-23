@@ -29,6 +29,7 @@ public sealed class TrayApplicationContext : ApplicationContext
     private SettingsForm? _settingsForm;
     private volatile string _statusText = "启动中";
     private volatile bool _statusError;
+    private TrayIconState? _trayIconState;
     private uint _lastSequence;
     private string? _configLoadError;
 
@@ -101,7 +102,7 @@ public sealed class TrayApplicationContext : ApplicationContext
 
         _tray = new NotifyIcon
         {
-            Icon = Program.CreateTrayIcon(),
+            Icon = TrayIcons.Get(TrayIconState.Unconfigured),
             Text = "ClipBridge",
             ContextMenuStrip = _menu,
             Visible = true,
@@ -658,6 +659,12 @@ public sealed class TrayApplicationContext : ApplicationContext
         _pauseItem.Text = _config.Paused ? "恢复同步" : "暂停同步";
         _pauseItem.Enabled = IsConfigured;
         _syncNowItem.Enabled = IsConfigured && !_config.Paused;
+        var iconState = TrayIcons.Resolve(IsConfigured, _config.Paused, _statusError);
+        if (_trayIconState != iconState)
+        {
+            _tray.Icon = TrayIcons.Get(iconState);
+            _trayIconState = iconState;
+        }
         var text = "ClipBridge - " + _statusText;
         _tray.Text = text.Length <= 63 ? text : text.Substring(0, 60) + "...";
     }

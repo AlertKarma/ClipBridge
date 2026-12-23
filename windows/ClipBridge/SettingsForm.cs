@@ -6,6 +6,8 @@ public sealed class SettingsForm : Form
 {
     private readonly TrayApplicationContext _context;
     private readonly AppConfig _config;
+    private readonly TableLayoutPanel _root;
+    private readonly TableLayoutPanel _fields;
     private readonly TextBox _urlBox = new();
     private readonly TextBox _userBox = new();
     private readonly TextBox _passwordBox = new();
@@ -26,9 +28,10 @@ public sealed class SettingsForm : Form
         _context = context;
         _config = config;
         Text = "ClipBridge 设置与配对";
+        Icon = TrayIcons.CreateAppIcon();
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(780, 700);
-        MinimumSize = new Size(640, 520);
+        ClientSize = new Size(640, 460);
+        MinimumSize = new Size(560, 400);
         MaximizeBox = true;
         Font = SystemFonts.MessageBoxFont;
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -38,12 +41,12 @@ public sealed class SettingsForm : Form
             Dock = DockStyle.Fill,
             Padding = new Padding(16),
             ColumnCount = 1,
-            RowCount = 7,
+            RowCount = 6,
             AutoScroll = true,
         };
+        _root = root;
         root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         for (var i = 0; i < 6; i++) root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         _statusLabel.AutoSize = true;
         _statusLabel.MaximumSize = new Size(700, 0);
@@ -61,21 +64,22 @@ public sealed class SettingsForm : Form
 
         var fields = new TableLayoutPanel
         {
-            Dock = DockStyle.Top,
+            Dock = DockStyle.None,
             AutoSize = true,
             ColumnCount = 2,
             Margin = new Padding(0, 0, 0, 8),
         };
         fields.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-        fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 420));
+        _fields = fields;
 
         _urlBox.Dock = DockStyle.Fill;
         _urlBox.PlaceholderText = "https://你的网盘域名/远程路径/";
         _userBox.Dock = DockStyle.Fill;
         _passwordBox.Dock = DockStyle.Fill;
         _passwordBox.UseSystemPasswordChar = true;
-        _pollBox.Dock = DockStyle.Fill;
         _pollBox.Width = 80;
+        _pollBox.Anchor = AnchorStyles.Left | AnchorStyles.Top;
         _groupLabel.AutoSize = true;
         _groupLabel.ForeColor = SystemColors.GrayText;
 
@@ -151,6 +155,11 @@ public sealed class SettingsForm : Form
 
         Controls.Add(root);
         root.SizeChanged += (_, _) => UpdateWrapWidths(root, intro);
+        DpiChanged += (_, _) =>
+        {
+            ApplyLogicalWidths();
+            root.PerformLayout();
+        };
         Shown += (_, _) => FitInitialSize();
         Load += (_, _) => LoadFields();
         FormClosed += (_, _) => _context.StatusChanged -= HandleStatusChanged;
@@ -166,19 +175,32 @@ public sealed class SettingsForm : Form
         _resultLabel.MaximumSize = max;
     }
 
+    private void ApplyLogicalWidths()
+    {
+        var scale = Math.Max(1.0, DeviceDpi / 96.0);
+        _fields.ColumnStyles[1].Width = (float)Math.Round(420 * scale);
+        _pollBox.Width = (int)Math.Round(80 * scale);
+    }
+
     private void FitInitialSize()
     {
         var area = Screen.FromControl(this).WorkingArea;
         var scale = Math.Max(1.0, DeviceDpi / 96.0);
-        var logicalWidth = Math.Clamp(area.Width / scale - 40, 640, 900);
-        var logicalHeight = Math.Clamp(area.Height / scale - 40, 600, 780);
-        var targetWidth = (int)Math.Round(logicalWidth * scale);
-        var targetHeight = (int)Math.Round(logicalHeight * scale);
-        var minWidth = (int)Math.Round(640 * scale);
-        var minHeight = (int)Math.Round(520 * scale);
-        MinimumSize = new Size(Math.Min(minWidth, Math.Max(400, area.Width - 40)), Math.Min(minHeight, Math.Max(300, area.Height - 40)));
-        var width = Math.Min(Math.Max(Width, targetWidth), Math.Max(320, area.Width - 20));
-        var height = Math.Min(Math.Max(Height, targetHeight), Math.Max(260, area.Height - 20));
+        ApplyLogicalWidths();
+
+        const int logicalWidth = 640;
+        var width = Math.Min((int)Math.Round(logicalWidth * scale), Math.Max(420, area.Width - 20));
+
+        // 先按目标宽度布局，让说明文字完成换行。
+        ClientSize = new Size(width, ClientSize.Height);
+        _root.PerformLayout();
+
+        var preferred = _root.GetPreferredSize(new Size(ClientSize.Width, 0));
+        var chromeHeight = Height - ClientSize.Height;
+        var height = Math.Min(
+            preferred.Height + chromeHeight + 4,
+            Math.Max(320, area.Height - 20));
+
         Bounds = new Rectangle(
             area.Left + Math.Max(0, (area.Width - width) / 2),
             area.Top + Math.Max(0, (area.Height - height) / 2),

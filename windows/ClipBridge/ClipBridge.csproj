@@ -9,8 +9,15 @@
     <AssemblyName>ClipBridge</AssemblyName>
     <RootNamespace>ClipBridge</RootNamespace>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <ApplicationIcon>..\..\assets\tray-icon\clipbridge-connected.ico</ApplicationIcon>
     <RollForward>LatestMajor</RollForward>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\assets\tray-icon\clipbridge-connected.ico" LogicalName="ClipBridge.Icons.clipbridge-connected.ico" />
+    <EmbeddedResource Include="..\..\assets\tray-icon\clipbridge-paused.ico" LogicalName="ClipBridge.Icons.clipbridge-paused.ico" />
+    <EmbeddedResource Include="..\..\assets\tray-icon\clipbridge-unconfigured.ico" LogicalName="ClipBridge.Icons.clipbridge-unconfigured.ico" />
+    <EmbeddedResource Include="..\..\assets\tray-icon\clipbridge-error.ico" LogicalName="ClipBridge.Icons.clipbridge-error.ico" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ClipBridge.Core\ClipBridge.Core.csproj" />
   </ItemGroup>

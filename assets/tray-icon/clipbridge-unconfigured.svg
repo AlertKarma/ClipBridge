@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="ClipBridge 未配置">
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.5" fill="#F5F9FF" stroke="#BFD5FF" stroke-width="0.6"/>
+  <g transform="translate(2.74 3.52) scale(0.78)">
+    <g fill="#5B6B7F">
+      <path d="M25,32H7a3,3,0,0,1-3-3V7A3,3,0,0,1,7,4H8A1,1,0,0,1,8,6H7A1,1,0,0,0,6,7V29a1,1,0,0,0,1,1H25a1,1,0,0,0,1-1V16a1,1,0,0,1,2,0V29A3,3,0,0,1,25,32Z"/>
+      <path d="M27,13a1,1,0,0,1-1-1V7a1,1,0,0,0-1-1H20a1,1,0,0,1,0-2h5a3,3,0,0,1,3,3v5A1,1,0,0,1,27,13Z"/>
+      <path d="M19,8H13a2,2,0,0,1-2-2V4a2,2,0,0,1,2-2h6a2,2,0,0,1,2,2V6A2,2,0,0,1,19,8ZM13,4V6h6V4Z"/>
+      <path d="M16,4a1,1,0,0,1-1-1V1a1,1,0,0,1,2,0V3A1,1,0,0,1,16,4Z"/>
+      <path d="M13,17H9a1,1,0,0,1-1-1V12a1,1,0,0,1,1-1h4a1,1,0,0,1,1,1v4A1,1,0,0,1,13,17Zm-3-2h2V13H10Z"/>
+      <path d="M13,26H9a1,1,0,0,1-1-1V21a1,1,0,0,1,1-1h4a1,1,0,0,1,1,1v4A1,1,0,0,1,13,26Zm-3-2h2V22H10Z"/>
+    </g>
+    <g fill="#A9B8CB">
+      <path d="M23,15H17a1,1,0,0,1,0-2h6a1,1,0,0,1,0,2Z"/>
+      <path d="M23,24H17a1,1,0,0,1,0-2h6a1,1,0,0,1,0,2Z"/>
+    </g>
+  </g>
+  <circle cx="23.2" cy="23.2" r="6.85" fill="#FFFFFF"/>
+  <circle cx="23.2" cy="23.2" r="5.9" fill="#7C8BA1"/>
+  <text x="23.2" y="22.2" text-anchor="middle" dominant-baseline="central" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF">?</text>
+</svg>

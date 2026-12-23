@@ -20,6 +20,7 @@ internal sealed class QrForm : Form
         _session = session;
         _stop = stop;
         Text = "ClipBridge 重新配对手机";
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;

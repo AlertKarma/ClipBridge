@@ -1,13 +1,7 @@
-using System.Drawing;
-using System.Runtime.InteropServices;
-
 namespace ClipBridge;
 
 internal static class Program
 {
-    [DllImport("user32.dll", SetLastError = true)]
-    private static extern bool DestroyIcon(IntPtr hIcon);
-
     [STAThread]
     private static void Main(string[] args)
     {
@@ -45,24 +39,5 @@ internal static class Program
         }) { IsBackground = true, Name = "ClipBridge.ShowSettingsListener" };
         listener.Start();
         Application.Run(context);
-    }
-
-    internal static Icon CreateTrayIcon()
-    {
-        using var bitmap = new Bitmap(32, 32);
-        using (var g = Graphics.FromImage(bitmap))
-        {
-            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            g.Clear(Color.Transparent);
-            using var brush = new SolidBrush(Color.FromArgb(32, 103, 191));
-            g.FillEllipse(brush, 1, 1, 30, 30);
-            using var font = new Font("Segoe UI", 13, FontStyle.Bold, GraphicsUnit.Pixel);
-            using var textBrush = new SolidBrush(Color.White);
-            var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString("CB", font, textBrush, new RectangleF(0, 0, 32, 32), format);
-        }
-        var handle = bitmap.GetHicon();
-        try { return (Icon)Icon.FromHandle(handle).Clone(); }
-        finally { DestroyIcon(handle); }
     }
 }
